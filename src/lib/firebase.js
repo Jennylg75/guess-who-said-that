@@ -3,9 +3,17 @@
 //  Replace the values below with your own Firebase project keys.
 //  You get these from: Firebase Console → Project Settings → Your Apps
 // ─────────────────────────────────────────────────────────────
-apiKey: "AIzaSyDrYzGwcH7hBKWhHSn1wU3hXapHj0CcCfo",
-authDomain: "guess-who-said-that.firebaseapp.com",
-projectId: "guess-who-said-that",
-storageBucket: "guess-who-said-that.firebasestorage.app",
-messagingSenderId: "652009783507",
-appId: "1:652009783507:web:fbeb2e76da381af7aa5426",
+import { initializeApp } from 'firebase/app'
+import { getFirestore } from 'firebase/firestore'
+
+const firebaseConfig = {
+  apiKey:            "REPLACE_WITH_YOUR_API_KEY",
+  authDomain:        "REPLACE_WITH_YOUR_AUTH_DOMAIN",
+  projectId:         "REPLACE_WITH_YOUR_PROJECT_ID",
+  storageBucket:     "REPLACE_WITH_YOUR_STORAGE_BUCKET",
+  messagingSenderId: "REPLACE_WITH_YOUR_MESSAGING_SENDER_ID",
+  appId:             "REPLACE_WITH_YOUR_APP_ID",
+}
+
+const app = initializeApp(firebaseConfig)
+export const db = getFirestore(app)

@@ -1,9 +1,19 @@
 import { useEffect, useRef } from 'react'
 
-// Lightweight canvas confetti — no external dependency
+// Creates a canvas element directly in the DOM — no JSX needed in this file
 export function useConfetti(trigger) {
   const canvasRef = useRef(null)
 
+  // Create and attach the canvas element once on mount
+  useEffect(() => {
+    const canvas = document.createElement('canvas')
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999'
+    document.body.appendChild(canvas)
+    canvasRef.current = canvas
+    return () => canvas.remove()
+  }, [])
+
+  // Fire confetti whenever trigger increments
   useEffect(() => {
     if (!trigger) return
     const canvas = canvasRef.current
@@ -42,13 +52,4 @@ export function useConfetti(trigger) {
   }, [trigger])
 
   return canvasRef
-}
-
-export function ConfettiCanvas({ triggerRef }) {
-  return (
-    <canvas
-      ref={triggerRef}
-      style={{ position:'fixed',inset:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:9999 }}
-    />
-  )
 }

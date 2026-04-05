@@ -5,7 +5,7 @@ import {
   startNewGame, calcCorrectGuesses,
   PLAYER_COLORS, PLAYER_BG, SAMPLE_PROMPTS
 } from '../lib/game'
-import { useConfetti, ConfettiCanvas } from '../lib/confetti'
+import { useConfetti } from '../lib/confetti'
 
 const MEDALS = ['🥇','🥈','🥉','4️⃣']
 const AV_GRAD = [
@@ -320,7 +320,6 @@ function RevealPhase({ room, code, myName, myIndex, nav }) {
 
   return (
     <div className="page">
-      <ConfettiCanvas triggerRef={canvasRef} />
       <div className="inner fade-in">
 
         <div className="tc" style={{ paddingTop:'28px', marginBottom:'16px' }}>
